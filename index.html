@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وِرْد المُحاسَبة اليَومي</title>
+<meta name="description" content="تتبّع وردك اليومي وشارك سلسلتك مع أصدقائك">
+<meta name="theme-color" content="#06675a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="who" class="who" data-act="name"></button>
+  <button class="who" data-act="theme" aria-label="الوضع الليلي">🌓</button>
+  <h1>وِرْدُ المُحاسَبةِ <em>اليَومي</em></h1>
+  <p class="quote">« حاسب نفسك قبل أن تُحاسب، وزن عملِك قبل أن يُوزن »</p>
+  <div class="week">
+    <button data-act="week" data-n="-1" aria-label="الأسبوع السابق">›</button>
+    <div><b>تاريخ الأسبوع</b> <span id="range"></span><small id="hijri"></small></div>
+    <button data-act="week" data-n="1" aria-label="الأسبوع التالي">‹</button>
+  </div>
+</header>
+<main>
+  <section id="sheet"></section>
+  <section id="day"></section>
+  <section id="review" class="card"></section>
+  <section class="card"><h2>📝 ملاحظات</h2><textarea id="notes" rows="4" maxlength="2000"></textarea></section>
+  <section id="friends" class="card"></section>
+  <section class="card tools">
+    <h2>⚙️ المزيد</h2>
+    <button class="wide primary" data-act="card">شارك بطاقة أسبوعي</button>
+    <div class="row"><input id="remind-at" type="time" value="21:00" aria-label="وقت التذكير"><button data-act="reminder">أضف تذكيرًا يوميًا للتقويم</button></div>
+    <div class="row"><button data-act="export">تنزيل نسخة احتياطية</button><label class="btn">استعادة نسخة<input id="import" type="file" accept=".json,application/json" hidden></label><button data-act="print">طباعة</button></div>
+    <p class="hint">بياناتك محفوظة على جهازك. النسخة الاحتياطية تحوي مفتاحك السري، فلا ترسلها لأحد.</p>
+  </section>
+</main>
+<dialog id="invite-box">
+  <h2>دعوة صديق</h2>
+  <p>أرسل الرابط لصديق واحد. بعد قبوله يمكنك إنشاء دعوة جديدة.</p>
+  <input id="invite-link" readonly dir="ltr">
+  <div class="row"><a class="btn primary" id="invite-wa" target="_blank" rel="noopener">واتساب</a><button data-act="copy">نسخ الرابط</button></div>
+  <form method="dialog"><button class="link">إغلاق</button></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

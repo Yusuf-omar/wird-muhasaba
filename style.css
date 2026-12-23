@@ -1,0 +1,86 @@
+:root { --teal: #06675a; --teal2: #0f8f7e; --green: #6cbf12; --bg: #f7f9f9; --card: #fff; --soft: #eef1f3; --ink: #1d2226; --muted: #667279; }
+:root[data-theme=dark] { --bg: #0d1514; --card: #15211f; --soft: #1f2e2c; --ink: #eef5f3; --muted: #9db3ae; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Tajawal, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+header, main { max-width: 1100px; margin: auto; padding: 0 12px; }
+header { text-align: center; padding-top: 12px; }
+h1 { color: var(--teal2); font-size: clamp(26px, 6vw, 46px); margin: 10px 0 0; }
+h1 em { color: var(--green); font-style: normal; }
+h2 { color: var(--teal2); font-size: 20px; margin: 0 0 10px; }
+.quote { font-weight: 700; margin: 6px 0 12px; }
+button, .btn { font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--teal2); border-radius: 12px; background: var(--card); color: var(--ink); padding: 10px 14px; text-decoration: none; text-align: center; }
+button:disabled { opacity: .35; cursor: default; }
+input, textarea { font: inherit; background: var(--card); color: var(--ink); border: 1.5px solid var(--teal2); border-radius: 10px; padding: 8px; }
+.primary { background: var(--teal); color: #fff; }
+.link { border: 0; background: none; color: var(--muted); text-decoration: underline; font-weight: 400; }
+.wide { width: 100%; margin-top: 10px; }
+.who { float: right; font-size: 14px; padding: 6px 10px; }
+.who + .who { float: left; }
+header h1 { clear: both; }
+.week { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.week > div { background: var(--card); border-radius: 16px; padding: 8px 14px; }
+.week b { color: var(--teal2); }
+.week small { display: block; color: var(--muted); }
+.card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+.hint { color: var(--muted); font-size: 14px; }
+.error { color: #c0392b; }
+
+/* full sheet */
+#sheet { overflow-x: auto; margin-bottom: 14px; }
+table { width: 100%; border-collapse: separate; border-spacing: 3px; text-align: center; background: var(--card); border-radius: 18px; padding: 8px; }
+th { background: var(--teal); color: #fff; border-radius: 10px; padding: 6px 4px; font-size: 15px; }
+th small { display: block; background: #e3f6f2; color: var(--teal); border-radius: 20px; margin-top: 4px; }
+th.pname { background: var(--soft); color: var(--ink); }
+th.mosque, th.home { font-size: 12px; width: 5.6%; } th.home { background: var(--green); }
+td { background: var(--soft); border-radius: 8px; padding: 4px 2px; height: 38px; }
+tr.today td { outline: 2px solid var(--green); outline-offset: -2px; }
+.dayname { border: 0; background: none; color: #fff; padding: 2px 8px; }
+.box { width: 24px; height: 24px; padding: 0; border: 2px solid var(--ink); border-radius: 6px; vertical-align: middle; }
+.box.on { background: var(--teal2); border-color: var(--teal2); }
+.box.on::after { content: "✓"; color: #fff; font-size: 16px; line-height: 20px; }
+td .pages { width: 90px; padding: 3px; text-align: center; border-radius: 20px; }
+.jumua { font-size: 11px; font-weight: 700; line-height: 1.1; }
+.excused { color: var(--muted); font-size: 13px; }
+
+/* one-day editor */
+#day { display: none; background: var(--card); border-radius: 18px; padding: 12px; margin-bottom: 14px; }
+#day.open { display: block; }
+.tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-bottom: 12px; }
+.tab { padding: 6px 0; font-size: 11px; border-color: transparent; background: var(--soft); }
+.tab small { display: block; font-size: 15px; }
+.tab.done { border-color: var(--green); border-width: 2px; }
+.tab.on { background: var(--teal); color: #fff; }
+.item { display: grid; grid-template-columns: 82px 1fr auto; gap: 8px; align-items: center; background: var(--soft); border-radius: 14px; padding: 8px; margin-bottom: 6px; }
+.item span { display: flex; gap: 6px; }
+.item span > * { flex: 1; min-width: 0; min-height: 46px; }
+.chip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.chip.home.on { background: var(--green); border-color: var(--green); color: #10260a; }
+.excuse { font-size: 12px; font-weight: 400; padding: 4px 8px; border-color: var(--muted); }
+.excuse.on { background: var(--muted); color: var(--card); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.stats div { border: 1.5px solid var(--teal2); border-radius: 14px; padding: 10px; text-align: center; }
+.stats span { display: block; color: var(--muted); font-size: 13px; }
+.stats strong { display: block; font-size: 28px; color: var(--teal2); }
+.chart { display: flex; gap: 6px; height: 110px; }
+.chart div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.chart i { width: 100%; max-width: 34px; background: var(--teal2); border-radius: 4px 4px 0 0; }
+.chart small { color: var(--muted); font-size: 11px; }
+textarea { width: 100%; }
+.friend { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; background: var(--soft); border-radius: 14px; padding: 10px; margin-bottom: 6px; }
+.friend strong { font-size: 22px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.row > * { flex: 1; }
+dialog { border: 0; border-radius: 18px; background: var(--card); color: var(--ink); max-width: 420px; width: calc(100% - 32px); }
+dialog input { width: 100%; }
+#toast { position: fixed; bottom: 20px; inset-inline: 16px; margin: auto; max-width: 420px; background: var(--ink); color: var(--bg); padding: 12px; border-radius: 12px; text-align: center; }
+
+@media (max-width: 900px) { #sheet { display: none; } #day { display: block; } }
+@media print {
+  :root, :root[data-theme=dark] { --bg: #fff; --card: #fff; --soft: #eef1f3; --ink: #000; --muted: #555; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  @page { size: A4 landscape; margin: 8mm; }
+  #sheet { display: block !important; }
+  #day, #friends, .tools, .who, .week button, .chart, .hint, #toast { display: none !important; }
+  td { height: 26px; } h1 { font-size: 30px; }
+}
